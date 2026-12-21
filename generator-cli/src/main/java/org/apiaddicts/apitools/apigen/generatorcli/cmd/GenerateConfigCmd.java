@@ -26,7 +26,7 @@ public class GenerateConfigCmd {
         Map<String, Object> globalConfig = new HashMap<>();
         globalConfig.put("parentGroup", "org.apiaddicts.apitools.apigen");
         globalConfig.put("parentArtifact", "archetype-parent-spring-boot");
-        globalConfig.put("parentVersion", "2.0.1");
+        globalConfig.put("parentVersion", "2.3.0");
         var generator = new ProjectGenerator<>(new ApigenGenerationStrategy(), globalConfig);
         var f = new File(file);
         if (!f.exists()) {

@@ -37,6 +37,10 @@
 
     <properties>
         <dockerfile-maven-plugin.version>1.4.13</dockerfile-maven-plugin.version>
+        <!-- springdoc >= 3.2.1 requires swagger-core 3.x (Jackson 3), which clashes with the
+             swagger-core 2.2.x brought by swagger-parser 2.1.x (generator-core). Keep the last
+             springdoc on swagger-core 2.2.x until swagger-parser supports Jackson 3. -->
+        <springdoc.version>3.2.0</springdoc.version>
     </properties>
 
     <dependencies>

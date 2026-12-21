@@ -2,6 +2,21 @@
 
 All changes required to migrate generated Apigen projects to new versions will be documented in this file.
 
+## From [2.2.0] to [2.3.0]
+
+### Spring Boot 4.1.1 → 4.2.1
+
+Generated projects inherit Spring Boot `4.2.1` from `archetype-parent-spring-boot`. No apigen-specific changes are required; review the [Spring Boot 4.2 release notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes) for any feature your project uses directly.
+
+### springdoc 3.1.1 → 3.3.0 (swagger-core 3 / Jackson 3)
+
+`springdoc` `3.2.1+` is built on `swagger-core` `3.0.0`, which uses Jackson 3. As a result, generated projects no longer have Jackson 2 (`com.fasterxml.jackson.core:jackson-databind`) on the classpath.
+
+**Impact on generated projects**:
+
+- If your project's own code uses `com.fasterxml.jackson.databind.*` and relied on it arriving transitively through springdoc, migrate that code to `tools.jackson.*` (see [2.1.0](#from-203-to-210)) or declare the Jackson 2 dependency explicitly.
+- If your project declares `io.swagger.core.v3:swagger-core` / `swagger-models` / `swagger-annotations` `2.2.x` explicitly (or through a library such as `swagger-parser` `2.1.x`), it will clash with the `3.0.0` version required by springdoc (`NoClassDefFoundError: io/swagger/v3/core/util/MapperTarget` on startup). Remove that explicit dependency (or its `2.2.x` version pin) so the `3.0.0` brought by springdoc wins. If the `2.2.x` version comes from a library you cannot change, pin `springdoc.version` to `3.2.0` instead until that library supports `swagger-core` 3.
+
 ## From [2.1.1] to [2.2.0]
 
 ### Spring Boot 4.1.0 → 4.1.1
@@ -195,7 +210,8 @@ In this version Apigen has been updated to be auto documented with `spring-doc` 
 - Perform the Spring Boot migration from `2.4.x` to `2.6.x`
 - Remove the property `apigen.documentation.enabled`, now the documentation is managed by the `spring-doc` official properties
 
-[unreleased]: https://github.com/apiaddicts/apigen/releases/tag/2.2.0...HEAD
+[unreleased]: https://github.com/apiaddicts/apigen/releases/tag/2.3.0...HEAD
+[2.3.0]: https://github.com/apiaddicts/apigen/releases/tag/2.3.0
 [2.2.0]: https://github.com/apiaddicts/apigen/releases/tag/2.2.0
 [2.1.1]: https://github.com/apiaddicts/apigen/releases/tag/2.1.1
 [2.1.0]: https://github.com/apiaddicts/apigen/releases/tag/2.1.0

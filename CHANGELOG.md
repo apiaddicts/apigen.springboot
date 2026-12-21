@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.1
 
 ## [unreleased]
 
+## [2.3.0] - 2026-12-21
+
+### Changed
+
+- Updated spring boot version to `4.2.1`
+- Updated `springdoc` version to `3.3.0`. It is built on `swagger-core` `3.0.0` (Jackson 3), so generated projects no longer bring Jackson 2 transitively
+  - `generator-rest` stays on `springdoc` `3.2.0` (last version on `swagger-core` `2.2.x`) because `swagger-parser` `2.1.x` still requires `swagger-core` `2.2.x`
+- Updated `swagger-parser` version to `2.1.49`
+- Updated `jackson-databind-nullable` version to `0.2.13`
+- Updated `zjsonpatch` version to `0.6.4`
+- Updated `maven-model` version to `3.10.3`
+- Updated `spring-shell` version to `4.0.4`
+- Updated `jacoco-maven-plugin` version to `0.8.16`
+- Updated `flatten-maven-plugin` version to `1.10.1`
+- Updated `maven-enforcer-plugin` version to `3.7.0`
+- Updated `central-publishing-maven-plugin` version to `0.12.0`
+- Updated Maven wrapper distribution to `3.10.3`
+- Updated generator-cli generated projects parent version (`archetype-parent-spring-boot`) to `2.3.0`
+
 ## [2.2.0] - 2026-09-29
 
 ### Changed
@@ -243,7 +262,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.1
 ### Added
 - Initial functional version of Apigen
 
-[unreleased]: https://github.com/apiaddicts/apigen/releases/tag/2.2.0...HEAD
+[unreleased]: https://github.com/apiaddicts/apigen/releases/tag/2.3.0...HEAD
+[2.3.0]: https://github.com/apiaddicts/apigen/releases/tag/2.3.0
 [2.2.0]: https://github.com/apiaddicts/apigen/releases/tag/2.2.0
 [2.1.1]: https://github.com/apiaddicts/apigen/releases/tag/2.1.1
 [2.1.0]: https://github.com/apiaddicts/apigen/releases/tag/2.1.0
